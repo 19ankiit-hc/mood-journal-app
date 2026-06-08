@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina — Mood Journal</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Playfair Display + DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════ SIDEBAR NAV ═══════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">Lumina</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-btn active" data-view="dashboard">
+        <span class="nav-icon">◈</span>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-btn" data-view="journal">
+        <span class="nav-icon">✎</span>
+        <span>Journal</span>
+      </button>
+      <button class="nav-btn" data-view="history">
+        <span class="nav-icon">◷</span>
+        <span>History</span>
+      </button>
+      <button class="nav-btn" data-view="analytics">
+        <span class="nav-icon">◎</span>
+        <span>Analytics</span>
+      </button>
+      <button class="nav-btn" data-view="calendar">
+        <span class="nav-icon">▦</span>
+        <span>Calendar</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+        <span class="theme-icon">☽</span>
+        <span class="theme-label">Dark Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile nav bar -->
+  <div class="mobile-nav">
+    <button class="mob-btn active" data-view="dashboard">◈</button>
+    <button class="mob-btn" data-view="journal">✎</button>
+    <button class="mob-btn" data-view="history">◷</button>
+    <button class="mob-btn" data-view="analytics">◎</button>
+    <button class="mob-btn" data-view="calendar">▦</button>
+  </div>
+
+  <!-- ═══════════════════════════ MAIN CONTENT ═══════════════════════════ -->
+  <main class="main-content">
+
+    <!-- ─── TOP BAR ─── -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <p class="topbar-date" id="topbarDate"></p>
+        <h1 class="topbar-title" id="topbarTitle">Dashboard</h1>
+      </div>
+      <div class="topbar-right">
+        <div class="quote-chip" id="quoteChip">
+          <span class="quote-dot">✦</span>
+          <span id="quoteText">Loading quote…</span>
+        </div>
+        <button class="export-btn" id="exportBtn" title="Export Journal">⤓ Export</button>
+      </div>
+    </header>
+
+    <!-- ═══════════════════════════ DASHBOARD VIEW ═══════════════════════ -->
+    <section class="view active" id="view-dashboard">
+
+      <!-- Stat cards -->
+      <div class="stat-grid">
+        <div class="stat-card card-total">
+          <div class="stat-icon">📖</div>
+          <div class="stat-info">
+            <p class="stat-label">Total Entries</p>
+            <p class="stat-value" id="statTotal">0</p>
+          </div>
+          <div class="stat-bg-text">ENTRIES</div>
+        </div>
+        <div class="stat-card card-mood">
+          <div class="stat-icon" id="statTopMoodIcon">—</div>
+          <div class="stat-info">
+            <p class="stat-label">Top Mood</p>
+            <p class="stat-value" id="statTopMood">None</p>
+          </div>
+          <div class="stat-bg-text">MOOD</div>
+        </div>
+        <div class="stat-card card-streak">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-info">
+            <p class="stat-label">Streak</p>
+            <p class="stat-value" id="statStreak">0 days</p>
+          </div>
+          <div class="stat-bg-text">STREAK</div>
+        </div>
+        <div class="stat-card card-week">
+          <div class="stat-icon">📅</div>
+          <div class="stat-info">
+            <p class="stat-label">This Week</p>
+            <p class="stat-value" id="statWeek">0 entries</p>
+          </div>
+          <div class="stat-bg-text">WEEK</div>
+        </div>
+      </div>
+
+      <!-- Weekly mood strip -->
+      <div class="panel">
+        <h2 class="panel-title">Weekly Mood Overview</h2>
+        <div class="weekly-strip" id="weeklyStrip"></div>
+      </div>
+
+      <!-- Achievements + Recent -->
+      <div class="two-col">
+        <div class="panel">
+          <h2 class="panel-title">Achievements</h2>
+          <div class="badge-grid" id="badgeGrid"></div>
+        </div>
+        <div class="panel">
+          <h2 class="panel-title">Recent Entries</h2>
+          <div class="recent-list" id="recentList"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════ JOURNAL VIEW ═══════════════════════════ -->
+    <section class="view" id="view-journal">
+
+      <div class="journal-wrap">
+        <div class="panel journal-panel">
+          <h2 class="panel-title">How are you feeling today?</h2>
+          <p class="panel-sub">Choose a mood, then write about your day.</p>
+
+          <!-- Mood picker -->
+          <div class="mood-grid" id="moodGrid">
+            <button class="mood-card" data-mood="happy" data-emoji="😄" data-label="Happy">
+              <span class="mood-emoji">😄</span>
+              <span class="mood-label">Happy</span>
+            </button>
+            <button class="mood-card" data-mood="excited" data-emoji="🤩" data-label="Excited">
+              <span class="mood-emoji">🤩</span>
+              <span class="mood-label">Excited</span>
+            </button>
+            <button class="mood-card" data-mood="calm" data-emoji="😌" data-label="Calm">
+              <span class="mood-emoji">😌</span>
+              <span class="mood-label">Calm</span>
+            </button>
+            <button class="mood-card" data-mood="neutral" data-emoji="😐" data-label="Neutral">
+              <span class="mood-emoji">😐</span>
+              <span class="mood-label">Neutral</span>
+            </button>
+            <button class="mood-card" data-mood="sad" data-emoji="😔" data-label="Sad">
+              <span class="mood-emoji">😔</span>
+              <span class="mood-label">Sad</span>
+            </button>
+            <button class="mood-card" data-mood="stressed" data-emoji="😫" data-label="Stressed">
+              <span class="mood-emoji">😫</span>
+              <span class="mood-label">Stressed</span>
+            </button>
+          </div>
+
+          <!-- Selected mood indicator -->
+          <div class="selected-mood-bar" id="selectedMoodBar">
+            <span id="selectedMoodDisplay">Select a mood above ↑</span>
+          </div>
+
+          <!-- Notes textarea -->
+          <div class="note-area">
+            <label class="note-label" for="noteInput">Your thoughts</label>
+            <textarea
+              id="noteInput"
+              class="note-input"
+              placeholder="What's on your mind today? Write freely — this is your space…"
+              maxlength="1000"
+            ></textarea>
+            <div class="char-count"><span id="charCount">0</span>/1000</div>
+          </div>
+
+          <button class="save-btn" id="saveBtn">Save Entry ✦</button>
+
+          <!-- Save confirmation toast -->
+          <div class="toast" id="toast"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════ HISTORY VIEW ═══════════════════════════ -->
+    <section class="view" id="view-history">
+
+      <!-- Filters bar -->
+      <div class="filter-bar">
+        <input type="search" class="search-input" id="searchInput" placeholder="🔍  Search entries…" />
+        <select class="filter-select" id="filterMood">
+          <option value="">All Moods</option>
+          <option value="happy">😄 Happy</option>
+          <option value="excited">🤩 Excited</option>
+          <option value="calm">😌 Calm</option>
+          <option value="neutral">😐 Neutral</option>
+          <option value="sad">😔 Sad</option>
+          <option value="stressed">😫 Stressed</option>
+        </select>
+        <input type="date" class="filter-select" id="filterDate" />
+        <button class="clear-filter-btn" id="clearFilters">✕ Clear</button>
+      </div>
+
+      <!-- Entry list -->
+      <div class="entry-list" id="entryList">
+        <!-- entries injected by JS -->
+      </div>
+
+      <!-- Empty state -->
+      <div class="empty-state" id="historyEmpty" style="display:none">
+        <div class="empty-emoji">📭</div>
+        <h3>No entries found</h3>
+        <p>Try a different search, or write your first journal entry.</p>
+        <button class="save-btn" style="width:auto;padding:0.75rem 2rem;" onclick="switchView('journal')">Write Now →</button>
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════ ANALYTICS VIEW ═══════════════════════════ -->
+    <section class="view" id="view-analytics">
+
+      <div class="two-col">
+        <!-- Mood distribution -->
+        <div class="panel">
+          <h2 class="panel-title">Mood Distribution</h2>
+          <div class="donut-wrap">
+            <canvas id="donutCanvas" width="220" height="220"></canvas>
+            <div class="donut-legend" id="donutLegend"></div>
+          </div>
+        </div>
+
+        <!-- Weekly bar chart -->
+        <div class="panel">
+          <h2 class="panel-title">Last 7 Days</h2>
+          <div class="bar-chart-wrap">
+            <canvas id="barCanvas" width="340" height="220"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mood trend line -->
+      <div class="panel">
+        <h2 class="panel-title">Mood Trend (last 30 days)</h2>
+        <canvas id="lineCanvas" width="800" height="180" style="width:100%;"></canvas>
+      </div>
+
+      <!-- Per-mood stat cards -->
+      <div class="mood-stat-grid" id="moodStatGrid"></div>
+
+    </section>
+
+    <!-- ═══════════════════════════ CALENDAR VIEW ═══════════════════════════ -->
+    <section class="view" id="view-calendar">
+      <div class="panel cal-panel">
+        <div class="cal-header">
+          <button class="cal-nav" id="calPrev">‹</button>
+          <h2 class="cal-month-title" id="calMonthTitle"></h2>
+          <button class="cal-nav" id="calNext">›</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-legend">
+          <span class="cl-item" style="--c:#f9d26e">😄 Happy</span>
+          <span class="cl-item" style="--c:#ff9b57">🤩 Excited</span>
+          <span class="cl-item" style="--c:#7dd3b0">😌 Calm</span>
+          <span class="cl-item" style="--c:#c4c4c4">😐 Neutral</span>
+          <span class="cl-item" style="--c:#90b8f8">😔 Sad</span>
+          <span class="cl-item" style="--c:#e87979">😫 Stressed</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══ Delete confirmation modal ══ -->
+  <div class="modal-overlay" id="modalOverlay" style="display:none">
+    <div class="modal">
+      <h3>Delete Entry?</h3>
+      <p>This action cannot be undone.</p>
+      <div class="modal-btns">
+        <button class="modal-cancel" id="modalCancel">Cancel</button>
+        <button class="modal-confirm" id="modalConfirm">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
